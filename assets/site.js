@@ -57,22 +57,14 @@ if (tabs.length) {
   });
 }
 
-// contact form: sent by FormSubmit to info@teronstudio.com when live, a note anywhere else
+// contact form: posted straight to FormSubmit (info@teronstudio.com), which returns the visitor to /contact?sent=1
 const form = $('form[name=contact]');
-if (form) form.addEventListener('submit', async e => {
-  e.preventDefault();
-  const note = $('.note', form), btn = $('button', form), live = /teronstudio\.com$|github\.io$/.test(location.hostname);
-  if (!live) { note.textContent = 'This is a preview: the form starts sending once the site is live on teronstudio.com. Until then, email info@teronstudio.com.'; return; }
-  btn.disabled = true; note.textContent = 'Sending…';
-  try {
-    const ac = new AbortController(), t = setTimeout(() => ac.abort(), 20000);
-    const data = Object.fromEntries(new FormData(form));
-    const r = await fetch('https://formsubmit.co/ajax/info@teronstudio.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data), signal: ac.signal });
-    clearTimeout(t);
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok || String(j.success) !== 'true') throw 0;
-    form.reset(); note.textContent = 'Thank you. We will be in touch shortly.';
-  } catch (err) { note.textContent = 'Something went wrong. Please email info@teronstudio.com.'; }
-  btn.disabled = false;
-});
+if (form) {
+  const note = $('.note', form), btn = $('button', form);
+  if (/[?&]sent=1/.test(location.search)) { note.textContent = 'Thank you. We will be in touch shortly.'; note.scrollIntoView({ block: 'center' }); }
+  form.addEventListener('submit', e => {
+    if (!/teronstudio\.com$|github\.io$/.test(location.hostname)) { e.preventDefault(); note.textContent = 'This is a preview: the form starts sending once the site is live on teronstudio.com. Until then, email info@teronstudio.com.'; return; }
+    btn.disabled = true; note.textContent = 'Sending… this can take up to a minute.';
+  });
+}
 }
