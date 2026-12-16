@@ -65,7 +65,10 @@ if (form) form.addEventListener('submit', async e => {
   if (!live) { note.textContent = 'This is a preview: the form starts sending once the site is live on teronstudio.com. Until then, email info@teronstudio.com.'; return; }
   btn.disabled = true; note.textContent = 'Sending…';
   try {
-    const r = await fetch('https://formsubmit.co/ajax/info@teronstudio.com', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+    const ac = new AbortController(), t = setTimeout(() => ac.abort(), 20000);
+    const data = Object.fromEntries(new FormData(form));
+    const r = await fetch('https://formsubmit.co/ajax/info@teronstudio.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data), signal: ac.signal });
+    clearTimeout(t);
     const j = await r.json().catch(() => ({}));
     if (!r.ok || String(j.success) !== 'true') throw 0;
     form.reset(); note.textContent = 'Thank you. We will be in touch shortly.';
