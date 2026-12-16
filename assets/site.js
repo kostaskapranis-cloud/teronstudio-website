@@ -57,16 +57,19 @@ if (tabs.length) {
   });
 }
 
-// contact form: Netlify Forms when live, a note anywhere else
+// contact form: sent by FormSubmit to info@teronstudio.com when live, a note anywhere else
 const form = $('form[name=contact]');
 if (form) form.addEventListener('submit', async e => {
   e.preventDefault();
-  const note = $('.note', form), live = /teronstudio\.com$|netlify\.app$/.test(location.hostname);
+  const note = $('.note', form), btn = $('button', form), live = /teronstudio\.com$|github\.io$/.test(location.hostname);
   if (!live) { note.textContent = 'This is a preview: the form starts sending once the site is live on teronstudio.com. Until then, email info@teronstudio.com.'; return; }
+  btn.disabled = true; note.textContent = 'Sending…';
   try {
-    const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
-    if (!r.ok) throw 0;
+    const r = await fetch('https://formsubmit.co/ajax/info@teronstudio.com', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || String(j.success) !== 'true') throw 0;
     form.reset(); note.textContent = 'Thank you. We will be in touch shortly.';
   } catch (err) { note.textContent = 'Something went wrong. Please email info@teronstudio.com.'; }
+  btn.disabled = false;
 });
 }
