@@ -81,6 +81,7 @@ body:not(.home) .hd{background:var(--bg)}
 .card:hover img{transform:scale(1.025)}
 .card .meta{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:14px}
 .card .meta span:last-child{color:var(--mute)}
+@media(max-width:720px){.card .meta span:last-child{text-align:right}}
 .card[hidden],.row[hidden]{display:none}
 .index{border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:2.2fr 1.4fr 1.2fr 1.2fr;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);font-size:15px;transition:padding .3s}
