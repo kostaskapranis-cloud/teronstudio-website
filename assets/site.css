@@ -114,7 +114,7 @@ body:not(.home) .hd{background:var(--bg)}
 .gal figcaption{font-size:13px;color:var(--mute);margin-top:8px}
 .fade{opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1.2s cubic-bezier(.2,.6,.2,1)}
 .fade.in{opacity:1;transform:none}
-@media(max-width:720px){.gal{grid-template-columns:minmax(0,1fr)}.gal .n,.gal .c{width:100%}}
+@media(max-width:720px){.gal{grid-template-columns:minmax(0,1fr)}.gal .n,.gal .c{width:100%!important}}
 .next{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end;margin-top:clamp(80px,12vw,180px);padding-top:20px;border-top:1px solid var(--line)}
 .next .ttl{font-size:clamp(28px,4vw,56px)}
 .next img{width:100%;aspect-ratio:16/10;object-fit:cover}
