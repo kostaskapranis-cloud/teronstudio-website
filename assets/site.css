@@ -165,6 +165,8 @@ body:not(.home) .hd{background:var(--bg)}
 /* before & after */
 .ba{margin-top:clamp(70px,10vw,150px)}
 .ba h2{font-size:clamp(30px,4vw,56px);line-height:1;letter-spacing:-.035em;margin-bottom:clamp(28px,4vw,56px)}
+.siterow{display:flex;gap:clamp(8px,1.2vw,18px);align-items:flex-start}.siterow figure{flex:var(--ar) 1 0;min-width:0;margin:0}.siterow img{display:block;width:100%;height:auto}
+@media(max-width:720px){.siterow{flex-wrap:wrap}.siterow figure{flex:1 1 calc(50% - 8px)}.siterow img{aspect-ratio:3/4;object-fit:cover}}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.4vw,20px);margin-bottom:clamp(36px,5vw,72px)}
 .pair figure{margin:0;position:relative;overflow:hidden}
 .pair img{width:100%;aspect-ratio:4/3;object-fit:cover}
