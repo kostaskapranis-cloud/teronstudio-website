@@ -173,3 +173,5 @@ body:not(.home) .hd{background:var(--bg)}
 .pair figcaption{position:absolute;left:12px;top:12px;background:var(--bg);color:var(--ink);font-size:13px;padding:5px 11px}
 .pair figure:last-of-type figcaption{background:var(--ink);color:var(--bg)}
 .pair .lab{grid-column:1/-1;font-size:14px;color:var(--mute)}
+
+.gal video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#ddd9d2}
