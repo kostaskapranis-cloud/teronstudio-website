@@ -72,10 +72,10 @@ body:not(.home) .hd{background:var(--bg)}
 @media(max-width:720px){.tabs{width:100%;justify-content:space-between;gap:12px}}
 .tabs button{background:none;border:0;padding:8px 0;font:inherit;color:var(--mute);cursor:pointer}
 .tabs button[aria-pressed=true],.tabs button:hover{color:var(--ink);font-family:var(--serif);font-style:italic;font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,7vw,120px);row-gap:clamp(60px,8vw,120px);align-items:start}
-.card:nth-child(4n+2){margin-top:clamp(60px,12vw,200px)}
-.card:nth-child(4n+3){padding-left:12%}
-.card:nth-child(4n){padding-right:12%;margin-top:clamp(40px,6vw,100px)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,7vw,120px);row-gap:clamp(60px,8vw,120px);align-items:start}.card:nth-child(4n+2){margin-top:clamp(60px,12vw,200px)}.card:nth-child(4n+3){padding-left:12%}.card:nth-child(4n){padding-right:12%;margin-top:clamp(40px,6vw,100px)}.grid .card.tall{width:62%;padding:0;margin-top:0}.grid .card.tall:nth-child(odd){justify-self:end}.grid .card.mid{align-self:center;margin-top:0}
+
+
+
 .card .ph{overflow:hidden;background:#dedad3}
 .card img{width:100%;transition:transform 1.1s cubic-bezier(.2,.6,.2,1),opacity .6s}
 .card:hover img{transform:scale(1.025)}
@@ -175,3 +175,9 @@ body:not(.home) .hd{background:var(--bg)}
 .pair .lab{grid-column:1/-1;font-size:14px;color:var(--mute)}
 
 .gal video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#ddd9d2}
+
+@media(max-width:720px){.idrow img{aspect-ratio:auto;object-fit:fill}}
+.logo-ttl{display:block;height:1.45em;width:auto;margin-top:.05em}
+@media(max-width:720px){.grid .card.tall{width:auto;justify-self:stretch}.grid .card.mid{align-self:start}}
+.ttl .sub{display:block;margin-top:clamp(14px,1.6vw,22px);font-size:clamp(11px,.95vw,14px);font-weight:500;letter-spacing:.02em;text-transform:uppercase;line-height:1.3}
+.ttl:has(.logo-ttl){display:flex;flex-direction:column;align-items:center;width:max-content;max-width:100%;justify-self:start}.ttl .sub{text-align:center}
