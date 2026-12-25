@@ -181,3 +181,4 @@ body:not(.home) .hd{background:var(--bg)}
 @media(max-width:720px){.grid .card.tall{width:auto;justify-self:stretch}.grid .card.mid{align-self:start}}
 .ttl .sub{display:block;margin-top:clamp(14px,1.6vw,22px);font-size:clamp(11px,.95vw,14px);font-weight:500;letter-spacing:.02em;text-transform:uppercase;line-height:1.3}
 .ttl:has(.logo-ttl){display:flex;flex-direction:column;align-items:center;width:max-content;max-width:100%;justify-self:start}.ttl .sub{text-align:center}
+.arr{display:inline-block;width:.6em;height:.6em;margin-left:.32em;vertical-align:.04em;overflow:visible}
